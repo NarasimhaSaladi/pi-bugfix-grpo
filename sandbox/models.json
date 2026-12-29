@@ -1,0 +1,35 @@
+{
+  "providers": {
+    "local": {
+      "baseUrl": "http://proxy:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "$RUN_ID",
+      "models": [
+        {
+          "id": "base",
+          "contextWindow": 16384,
+          "maxTokens": 4096,
+          "samplingParams": {
+            "temperature": 0.8
+          }
+        },
+        {
+          "id": "adapter",
+          "contextWindow": 16384,
+          "maxTokens": 4096,
+          "samplingParams": {
+            "temperature": 0.8
+          }
+        },
+        {
+          "id": "ours",
+          "contextWindow": 16384,
+          "maxTokens": 4096,
+          "samplingParams": {
+            "temperature": 0.8
+          }
+        }
+      ]
+    }
+  }
+}

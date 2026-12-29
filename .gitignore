@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.gguf
+*.safetensors
+checkpoints/
+results/smoke*
+*.calls.jsonl
+*.log
+.pytest_cache/
+results/calibration*
+results/easy_partial_base.jsonl
