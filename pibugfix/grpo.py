@@ -3,6 +3,7 @@
   python -m pibugfix.grpo --models-dir E:/grpo-lab/models --llama-server E:/grpo-lab/llama/llama-server.exe --steps 20
 """
 import argparse
+import ctypes
 import json
 import random
 import shutil
@@ -29,6 +30,12 @@ def wait_for_mains():
         time.sleep(30)
 
 
+def keep_awake():
+    """Stop Windows from sleeping while this process runs. The power settings themselves are not changed."""
+    if sys.platform == "win32":
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--models-dir", type=Path, required=True)
@@ -48,6 +55,7 @@ def main():
         folder = run / f"step{step:03d}"
         if not (folder / "ours.gguf").exists():
             wait_for_mains()
+            keep_awake()
             started = time.time()
             folder.mkdir(parents=True, exist_ok=True)
             chosen = random.Random(f"{args.run}-{step}").sample(tasks, args.tasks_per_step)
